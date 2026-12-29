@@ -5,20 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digital Product Price List</title>
   <style>
-    :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --card: #111b30;
-      --gold: #d4af37;
-      --gold-light: #f3d77c;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(212, 175, 55, 0.25);
-    }
+   :root {
+      --bg: #090a0f;            /* Deep Obsidian Black */
+      --surface: #12141d;       /* Dark Charcoal */
+      --card: #12141d;          /* Dark Charcoal Card */
+      --gold: #ffd700;          /* Luxury Gold */
+      --gold-light: #ffe875;    /* Soft Gold (အနီအစား ရွှေရောင်ပြန်ထား) */
+      --red: #e11d48;           /* Crimson Red (လိုအပ်တဲ့နေရာမှ သုံးရန်) */
+      --text: #ffffff;          /* Pure White */
+      --muted: #cbd5e1;         /* Clean Silver-White */
+    
+   --border: #ffd700;         /* ရွှေကွပ်ဘောင် */
+ }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #15223d 0%, var(--bg) 55%);
+    background: radial-gradient(circle at top, #b30000 0%, #4d0000 35%, var(--bg) 70%);
       color: var(--text);
       min-height: 100vh;
       padding: 24px 16px 60px;
@@ -47,6 +49,13 @@
       flex-direction: column;
       gap: 14px;
       margin-bottom: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 10, 15, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.25);
     }
     .search-box {
       width: 100%;
@@ -80,20 +89,55 @@
    
       border-color: transparent;
     }
+   html {
+      overflow-y: scroll;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 16px;
+      align-items: stretch;
+      min-height: 75vh;
+      align-content: start;
     }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2.5px solid #ffd700;
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      height: 100%;
+      min-height: 220px;
+    
+  
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.45), 0 8px 20px rgba(0,0,0,0.45);
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+    .card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #ffe875;
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.28);
+    }
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .trust-pill {
+      background: rgba(255, 215, 0, 0.12);
+      border: 1.5px solid rgba(255, 215, 0, 0.55);
+      color: #ffe875;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
     }
     .card-cat {
       font-size: 0.72rem;
@@ -158,17 +202,13 @@
       <p>ဈေးနှုန်းများ အချိန်နှင့်အမျှ အပြောင်းအလဲရှိနိုင်ပါသည်</p>
     </header>
 
-
-    <div style="max-width: 1100px; margin: 16px auto 24px; padding: 0 16px;">
-      <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
-        <div>
-          <div style="font-size: 12px; font-weight: 700; color: #f5c542;">@@@@ (@@@@)</div>
-          <div style="font-size: 17px; font-weight: 600; color: #ffffff; margin: 2px 0;">xxxxxxxxxxx</div>
-          <div style="font-size: 13px; color: #cbd5e1;">XXX XXX XXX</div>
-        </div>
-        <button onclick="navigator.clipboard.writeText('09695204506'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy', 1500);" style="background: rgba(245, 197, 66, 0.15); color: #f5c542; border: 1px solid #f5c542; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;">Copy</button>
-      </div>
-    </div>
+<div style="max-width: 1100px; margin: 16px auto 24px; padding: 0 16px;">
+  <div class="trust-badges">
+    <span class="trust-pill">⚡ Fast Delivery</span>
+    <span class="trust-pill">🛡️ 100% Warranty</span>
+    <span class="trust-pill">💬 24/7 Support</span>
+  </div>
+</div>
 
 
     <div class="controls">
@@ -316,6 +356,11 @@
       tabsEl.innerHTML = categories.map(cat =>
         `<button class="tab ${cat === activeCat ? "active" : ""}" onclick="setCat('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
       ).join("");
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        tabsEl.querySelectorAll(".tab").forEach((btn) => {
+          btn.addEventListener("mouseenter", () => btn.click());
+        });
+      }
     }
 
     function setCat(cat) {
