@@ -1,3 +1,31 @@
+<script>
+  const PAYMENTS = [
+    { label: "KBZPay (KPay)", number: "09695204506", name: "Tun Min Zaw" }
+  ];
+
+  const paymentContainer = document.getElementById("paymentContainer");
+  paymentContainer.innerHTML = PAYMENTS.map(p => `
+    <div class="payment-card">
+      <div class="payment-info">
+        <span class="payment-label">${p.label}</span>
+        <span class="payment-number">${p.number}</span>
+        <span class="payment-name">${p.name}</span>
+      </div>
+      <button class="copy-btn" onclick="copyPayment(this, '${p.number}')">Copy</button>
+    </div>
+  `).join("");
+
+  function copyPayment(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const oldText = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = oldText, 1500);
+    });
+  }
+</script>
+
+
+On Tue, Dec 29, 2026, 10:58 PM Thaw Lay <thawlay.royal@gmail.com> wrote:
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -340,4 +368,3 @@
   </script>
 </body>
 </html>
-
