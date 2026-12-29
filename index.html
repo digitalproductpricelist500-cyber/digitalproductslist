@@ -1,30 +1,3 @@
-<script>
-  const PAYMENTS = [
-    { label: "KBZPay (KPay)", number: "09695204506", name: "Tun Min Zaw" }
-  ];
-
-  const paymentContainer = document.getElementById("paymentContainer");
-  paymentContainer.innerHTML = PAYMENTS.map(p => `
-    <div class="payment-card">
-      <div class="payment-info">
-        <span class="payment-label">${p.label}</span>
-        <span class="payment-number">${p.number}</span>
-        <span class="payment-name">${p.name}</span>
-      </div>
-      <button class="copy-btn" onclick="copyPayment(this, '${p.number}')">Copy</button>
-    </div>
-  `).join("");
-
-  function copyPayment(btn, text) {
-    navigator.clipboard.writeText(text).then(() => {
-      const oldText = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = oldText, 1500);
-    });
-  }
-</script>
-
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -33,148 +6,228 @@
   <title>Digital Product Price List</title>
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #0f172a;
-      --card: #111b30;
-      --gold: #d4af37;
-      --gold-light: #f3d77c;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(212, 175, 55, 0.25);
+      --bg-dark: #0b1120;
+      --card-bg: #111b30;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --gold: #f5c542;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #15223d 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #16233d 0%, var(--bg-dark) 60%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding-bottom: 50px;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
     header {
       text-align: center;
-      padding: 28px 16px;
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(17,27,48,0.95), rgba(7,11,20,0.95));
-      box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+      padding: 28px 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
+
     header h1 {
-      font-size: clamp(1.6rem, 4vw, 2.3rem);
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 2rem;
+      color: var(--gold);
       margin-bottom: 8px;
       letter-spacing: 0.5px;
     }
-    header p { color: var(--muted); font-size: 0.95rem; }
-    .controls {
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Payment Section */
+    .payment-section {
+      margin-bottom: 20px;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .payment-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 197, 66, 0.5);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .payment-info {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
+      gap: 3px;
     }
+
+    .payment-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-number {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .payment-name {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .copy-btn {
+      background: rgba(245, 197, 66, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold);
+      color: #0b1120;
+    }
+
+    /* Search & Categories */
     .search-box {
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
       font-size: 1rem;
+      margin-bottom: 14px;
       outline: none;
     }
-    .search-box:focus { border-color: var(--gold); }
-    .tabs {
+
+    .search-box:focus {
+      border-color: var(--gold);
+    }
+
+    .categories {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 22px;
     }
-    .tab {
+
+    .cat-btn {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
+      font-size: 0.85rem;
       cursor: pointer;
-      font-size: 0.88rem;
-      transition: all 0.2s ease;
+      transition: 0.2s;
     }
-    .tab:hover, .tab.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #070b14;
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--gold);
+      color: #0b1120;
+      border-color: var(--gold);
       font-weight: 600;
-      border-color: transparent;
     }
-    .grid {
+
+    /* Product Cards */
+    .product-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 16px;
     }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
       padding: 18px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
+
     .card-cat {
       font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--gold-light);
-      opacity: 0.9;
+      letter-spacing: 0.6px;
     }
+
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #fff;
     }
+
     .card-note {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.4;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
-    .prices {
-      list-style: none;
+
+    .price-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 8px;
+      margin-top: auto;
     }
-    .prices li {
+
+    .price-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      padding: 7px 10px;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 8px 12px;
       border-radius: 8px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
     }
+
     .price-val {
-      color: var(--gold-light);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .sub-group {
-      font-size: 0.8rem;
       color: var(--gold);
-      font-weight: 600;
-      margin-top: 6px;
+      font-weight: 700;
     }
-    footer {
+
+    .empty-msg {
+      grid-column: 1 / -1;
       text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 36px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-muted);
+      padding: 30px 0;
     }
   </style>
 </head>
@@ -185,185 +238,149 @@
       <p>ဈေးနှုန်းများ အချိန်နှင့်အမျှ အပြောင်းအလဲရှိနိုင်ပါသည်</p>
     </header>
 
-    <div class="controls">
-      <input type="text" id="search" class="search-box" placeholder="Product နာမည် ရိုက်ရှာပါ (ဥပမာ - Canva, Netflix, VPN)..." />
-      <div class="tabs" id="tabs"></div>
-    </div>
+    <section class="payment-section">
+      <div id="paymentContainer" class="payment-grid"></div>
+    </section>
 
-    <div class="grid" id="grid"></div>
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Product နာမည် ရိုက်ရှာပါ (ဥပမာ - Canva, Netflix, VPN)..."
+    />
 
-    <footer>
-      Instant Digital License &amp; Subscription Catalog
-    </footer>
+    <div id="categoryBar" class="categories"></div>
+    <div id="productGrid" class="product-grid"></div>
   </div>
 
   <script>
-    const catalog = [
-      // Graphic Design, Video & Creative Tools
+    // ၁။ Payment အကောင့်ပြောင်းချင်ရင် ဒီနေရာမှာပဲ ပြင်ပါ
+    const PAYMENTS = [
+      { label: "KBZPay (KPay)", number: "09695204506", name: "Tun Min Zaw" }
+    ];
+
+    // ၂။ Category ၈ ခု
+    const CATEGORIES = [
+      "All",
+      "Graphic Design & Creative",
+      "AI Tools",
+      "VPN & Security",
+      "Streaming & Music",
+      "Cloud Storage",
+      "Office, OS & Productivity",
+      "Education & Languages",
+      "Social & Dating"
+    ];
+
+    // ၃။ Product နဲ့ ဈေးနှုန်းများ ပြင်ချင်/ထပ်ထည့်ချင်ရင် ဒီနေရာမှာပဲ ပြင်ပါ
+    const PRODUCTS = [
       {
-        cat: "🎨 Graphic Design & Creative",
-        name: "🅰️ Adobe Creative Cloud",
-        note: "NGO License ဟာ လက်ရှိ အသုံးပြုသူအများအပြား 4 နှစ်ကျော်ထိ အဆင်ပြေနေပါတယ်",
-        groups: [
-          { label: "Individual License (Shared – 1 Device)", items: [["1 Month", "30,000 Ks"], ["3 Months", "75,000 Ks"], ["6 Months", "140,000 Ks"], ["1 Year", "270,000 Ks"]] },
-          { label: "Whole Account (2 Devices)", items: [["1 Month", "50,000 Ks"], ["3 Months", "130,000 Ks"], ["6 Months", "260,000 Ks"], ["1 Year (Own Email)", "500,000 Ks"]] },
-          { label: "Special Offer (NGO License)", items: [["1 Year", "90,000 Ks"], ["Lifetime", "150,000 Ks"]] }
+        category: "Graphic Design & Creative",
+        name: "Adobe Creative Cloud",
+        note: "NGO License ဟာ လက်ရှိ အသုံးပြုသူအများအပြား 4 နှစ်ကျော်ထိ အဆင်ပြေနေပါတယ် (Individual License Shared – 1 Device)",
+        prices: [
+          { plan: "1 Month", price: "30,000 Ks" },
+          { plan: "3 Months", price: "75,000 Ks" },
+          { plan: "6 Months", price: "140,000 Ks" },
+          { plan: "1 Year", price: "270,000 Ks" }
         ]
       },
-      { cat: "🎨 Graphic Design & Creative", name: "📐 AutoCAD", note: "Revit license လည်း ပါဝင်ပါတယ်", groups: [{ items: [["1 Year License", "60,000 Ks"], ["3 Year License", "100,000 Ks"]] }] },
-      { cat: "🎨 Graphic Design & Creative", name: "🖌️ Canva", note: "Own Account မှာ member 500 invite လို့ရပါတယ်", groups: [{ items: [["Canva Pro (Team Invite)", "20,000 Ks"], ["Canva Pro (Own Account)", "50,000 Ks"], ["Business Individual (1 Year)", "75,000 Ks"]] }] },
-      { cat: "🎨 Graphic Design & Creative", name: "✂️ CapCut Pro", groups: [{ items: [["1 Month", "20,000 Ks"], ["3 Months", "50,000 Ks"], ["6 Months", "70,000 Ks"], ["1 Year", "120,000 Ks"]] }] },
-      { cat: "🎨 Graphic Design & Creative", name: "🎬 Filmora 16 (Individual Plan)", groups: [{ items: [["Basic (1 Year – All OS)", "75,000 Ks"], ["Advanced (1 Year – All OS)", "100,000 Ks"], ["Perpetual (Lifetime – Win/Mac)", "135,000 Ks"]] }] },
       {
-        cat: "🎨 Graphic Design & Creative",
-        name: "✨ Magnific (Freepik)",
-        groups: [
-          { label: "Essential", items: [["1 Month", "20,000 Ks"], ["3 Months", "45,000 Ks"], ["6 Months", "80,000 Ks"], ["12 Months", "140,000 Ks"]] },
-          { label: "Premium", items: [["1 Month", "40,000 Ks"], ["3 Months", "100,000 Ks"], ["6 Months", "170,000 Ks"], ["12 Months", "190,000 Ks"]] },
-          { label: "Premium+", items: [["1 Month", "50,000 Ks"], ["3 Months", "110,000 Ks"], ["6 Months", "185,000 Ks"], ["12 Months", "320,000 Ks"]] }
+        category: "Graphic Design & Creative",
+        name: "AutoCAD",
+        note: "Revit license လည်း ပါဝင်ပါတယ်",
+        prices: [
+          { plan: "1 Year License", price: "60,000 Ks" },
+          { plan: "3 Year License", price: "100,000 Ks" }
         ]
       },
-      { cat: "🎨 Graphic Design & Creative", name: "🎞️ DaVinci Resolve Studio 20", groups: [{ items: [["License", "85,000 Ks"]] }] },
-
-      // AI Tools
-      { cat: "🤖 AI Tools", name: "🧠 ChatGPT Plus", groups: [{ items: [["1 Month", "40,000 Ks"], ["3 Months", "70,000 Ks"], ["6 Months", "120,000 Ks"], ["12 Months", "215,000 Ks"]] }] },
-      { cat: "🤖 AI Tools", name: "⚡ ChatGPT Go", groups: [{ items: [["1 Month", "15,000 Ks"], ["3 Months", "28,000 Ks"], ["6 Months", "48,000 Ks"], ["12 Months", "86,000 Ks"]] }] },
-      { cat: "🤖 AI Tools", name: "🗣️ Pingo AI", groups: [{ items: [["1 Month", "50,000 Ks"], ["3 Months", "110,000 Ks"], ["6 Months", "200,000 Ks"], ["12 Months", "385,000 Ks"]] }] },
-      { cat: "🤖 AI Tools", name: "🔮 Manus Subscription", groups: [{ items: [["1 Month", "65,000 Ks"], ["3 Months", "110,000 Ks"], ["6 Months", "200,000 Ks"], ["12 Months", "385,000 Ks"]] }] },
-
-      // VPN & Security
-      { cat: "🛡️ VPN & Security", name: "🚀 ExpressVPN", groups: [{ items: [["1 Year | 1 Device", "20,000 Ks"], ["1 Year | 3 Devices", "35,000 Ks"], ["1 Year | 5 Devices", "55,000 Ks"], ["1 Year | 10 Devices", "80,000 Ks"]] }] },
       {
-        cat: "🛡️ VPN & Security",
-        name: "🎟️ LetsVPN",
-        groups: [
-          { label: "Standard Share (10Mbs – Auto Location)", items: [["1 Year | 1 Device", "30,000 Ks"], ["1 Year | 3 Devices", "45,000 Ks"], ["1 Year | 5 Devices", "65,000 Ks"], ["1 Year | 10 Devices", "95,000 Ks"]] },
-          { label: "Standard (Premium – Auto Location)", items: [["1 Year | 1 Device", "75,000 Ks"], ["1 Year | 2 Devices", "130,000 Ks"]] },
-          { label: "Platinum Plan (Premium)", items: [["1 Year | 1 Device", "120,000 Ks"], ["1 Year | 2 Devices", "195,000 Ks"]] }
-        ]
-      },
-      { cat: "🛡️ VPN & Security", name: "🏔️ NordVPN", groups: [{ items: [["1 Year | 1 Device", "20,000 Ks"], ["1 Year | 3 Devices", "35,000 Ks"], ["1 Year | 5 Devices", "55,000 Ks"], ["1 Year | 6 Devices", "60,000 Ks"], ["1 Year | 10 Devices", "80,000 Ks"]] }] },
-      { cat: "🛡️ VPN & Security", name: "🦈 Surfshark VPN (12 + 13 Free)", groups: [{ items: [["1 Device", "20,000 Ks"], ["3 Devices", "35,000 Ks"], ["5 Devices", "50,000 Ks"], ["10 Devices", "70,000 Ks"], ["Unlimited Devices", "120,000 Ks"]] }] },
-      { cat: "🛡️ VPN & Security", name: "🌐 Now VPN (Official Plan)", groups: [{ items: [["1 Month", "16,000 Ks"], ["3 Months", "40,000 Ks"], ["6 Months", "60,000 Ks"], ["1 Year", "116,000 Ks"]] }] },
-      { cat: "🛡️ VPN & Security", name: "🎮 ExitLag VPN (Official Plan)", groups: [{ items: [["1 Year | 1 Device (Solo)", "80,000 Ks"], ["1 Year | 2 Devices (Duo)", "130,000 Ks"], ["1 Year | 4 Devices (Squad)", "250,000 Ks"]] }] },
-      { cat: "🛡️ VPN & Security", name: "🔒 Kaspersky Premium", groups: [{ items: [["1 Year | 1 Device", "45,000 Ks"], ["1 Year | 3 Devices", "80,000 Ks"], ["1 Year | 5 Devices", "150,000 Ks"]] }] },
-      { cat: "🛡️ VPN & Security", name: "🛡️ AVG - VPN & Security", groups: [{ items: [["10 Devices", "90,000 Ks"]] }] },
-
-      // Streaming & Music
-      {
-        cat: "🍿 Streaming & Music",
-        name: "🎬 Netflix",
-        groups: [
-          { label: "US / Singapore Plan", items: [["1 Month", "20,000 Ks"], ["3 Months", "50,000 Ks"], ["6 Months", "85,000 Ks"], ["12 Months", "145,000 Ks"]] },
-          { label: "Thailand / India Plan", items: [["1 Month", "15,000 Ks"], ["3 Months", "40,000 Ks"], ["6 Months", "75,000 Ks"], ["12 Months", "135,000 Ks"]] }
-        ]
-      },
-      { cat: "🍿 Streaming & Music", name: "▶️ YouTube Premium", groups: [{ items: [["6 Months", "40,000 Ks"], ["12 Months", "70,000 Ks"]] }] },
-      { cat: "🍿 Streaming & Music", name: "🎵 YouTube Music Premium", groups: [{ items: [["6 Months", "40,000 Ks"], ["12 Months", "70,000 Ks"]] }] },
-      {
-        cat: "🍿 Streaming & Music",
-        name: "🎧 Spotify Premium",
-        groups: [
-          { label: "Individual Plan", items: [["3 Months", "38,000 Ks"], ["6 Months", "80,000 Ks"], ["12 Months", "115,000 Ks"]] },
-          { label: "Family Plan", items: [["3 Months", "65,000 Ks"], ["6 Months", "100,000 Ks"], ["12 Months", "185,000 Ks"]] }
-        ]
-      },
-      { cat: "🍿 Streaming & Music", name: "🍎 Apple Music", groups: [{ items: [["5 Months", "20,500 Ks"], ["8 Months", "30,500 Ks"], ["10 Months", "35,000 Ks"], ["12 Months", "40,000 Ks"]] }] },
-
-      // Cloud Storage
-      { cat: "☁️ Cloud Storage", name: "📂 Google Drive Storage", groups: [{ items: [["100GB (1 Year)", "75,000 Ks"], ["200GB (1 Year)", "125,000 Ks"], ["2TB (1 Year)", "250,000 Ks"]] }] },
-      { cat: "☁️ Cloud Storage", name: "📦 MEGA Storage", groups: [{ items: [["2TB (1 Year)", "170,000 Ks"], ["8TB (1 Year)", "300,000 Ks"], ["16TB (1 Year)", "4,500,000 Ks"]] }] },
-      { cat: "☁️ Cloud Storage", name: "💾 pCloud Storage", groups: [{ items: [["500GB Lifetime", "100,000 Ks"], ["2TB Lifetime", "230,000 Ks"], ["10TB Max", "450,000 Ks"]] }] },
-
-      // Office, OS & Productivity
-      { cat: "💻 Office, OS & Productivity", name: "🪟 Windows 11 Pro / 10 Pro", note: "Retail: Device ပြောင်းမရ | Bind: Device ပြောင်းရ", groups: [{ items: [["Retail Key (Lifetime)", "20,000 Ks"], ["Bind Key (Lifetime)", "30,000 Ks"]] }] },
-      { cat: "💻 Office, OS & Productivity", name: "📊 Office 365", groups: [{ items: [["Lifetime License", "50,000 Ks"]] }] },
-      { cat: "💻 Office, OS & Productivity", name: "📕 Adobe Acrobat Pro", groups: [{ items: [["1 Year License", "130,000 Ks"], ["3 Years License", "220,000 Ks"]] }] },
-      { cat: "💻 Office, OS & Productivity", name: "📄 UPDF All in One Solution", note: "2 Desktop + 2 Mobile + 2 Web", groups: [{ items: [["Individual Lifetime Plan", "100,000 Ks"]] }] },
-      { cat: "💻 Office, OS & Productivity", name: "⬇️ IDM (1 Device)", groups: [{ items: [["1 Year License Key", "50,000 Ks"], ["Lifetime License Key", "110,000 Ks"]] }] },
-      { cat: "💻 Office, OS & Productivity", name: "🖥️ Parallels Desktop", groups: [{ items: [["Standard (1 Yr / Life)", "40k / 60k Ks"], ["Pro (1 Yr / Life)", "45k / 80k Ks"], ["Business (1 Yr / Life)", "65k / 100k Ks"], ["Enterprise (1 Yr / Life)", "85k / 140k Ks"]] }] },
-      {
-        cat: "💻 Office, OS & Productivity",
-        name: "📹 Zoom",
-        groups: [
-          { label: "Owner Account (100 Participants)", items: [["1 Month", "20,000 Ks"], ["3 Months", "55,000 Ks"], ["6 Months", "78,000 Ks"], ["12 Months", "135,000 Ks"]] },
-          { label: "Pro (300 Participants)", items: [["1 Month", "25,000 Ks"], ["3 Months", "60,000 Ks"], ["6 Months", "85,000 Ks"], ["12 Months", "150,000 Ks"]] },
-          { label: "Pro (500 Participants)", items: [["1 Month", "35,000 Ks"], ["3 Months", "70,000 Ks"], ["6 Months", "90,000 Ks"], ["12 Months", "165,000 Ks"]] }
-        ]
-      },
-      { cat: "💻 Office, OS & Productivity", name: "💼 LinkedIn Premium", groups: [{ items: [["3 Months", "150,000 Ks"], ["6 Months", "280,000 Ks"], ["12 Months", "450,000 Ks"]] }] },
-
-      // Education & Languages
-      { cat: "📚 Education & Languages", name: "✍️ Grammarly Premium", groups: [{ items: [["1 Year", "55,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "🪶 QuillBot", groups: [{ items: [["1 Year", "90,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "🎓 Coursera Premium", groups: [{ items: [["1 Year", "80,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "📖 Udemy", groups: [{ items: [["3 Months", "55,000 Ks"], ["6 Months", "100,000 Ks"], ["12 Months", "180,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "💡 Skillshare", groups: [{ items: [["1 Year", "80,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "🦉 Duolingo", groups: [{ items: [["Super Duolingo (1 Year)", "45,000 Ks"], ["Duolingo Max (1 Year)", "110,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "🎙️ ELSA Speak", groups: [{ items: [["3 Months", "55,000 Ks"], ["6 Months", "115,000 Ks"], ["12 Months", "160,000 Ks"], ["Pro Individual (1 Year)", "160,000 Ks"], ["Pro Individual (Lifetime)", "220,000 Ks"]] }] },
-      { cat: "📚 Education & Languages", name: "💬 Praktika", groups: [{ items: [["1 Year", "40,000 Ks"]] }] },
-
-      // Social, Messaging & Dating
-      { cat: "📱 Social & Dating", name: "✈️ Telegram Premium", groups: [{ items: [["1 Month", "20,000 Ks"], ["3 Months", "45,000 Ks"], ["6 Months", "70,000 Ks"], ["1 Year", "120,000 Ks"]] }] },
-      { cat: "📱 Social & Dating", name: "👾 Discord Nitro", groups: [{ items: [["Nitro Basic Monthly", "17,000 Ks"], ["Nitro 1 Month", "33,000 Ks"], ["Nitro 3 Months", "85,000 Ks"], ["Nitro 6 Months", "135,000 Ks"], ["Nitro Yearly", "215,000 Ks"]] }] },
-      {
-        cat: "📱 Social & Dating",
-        name: "🔥 Tinder",
-        groups: [
-          { label: "Tinder Gold", items: [["1 Month", "40,000 Ks"], ["3 Months", "85,000 Ks"], ["6 Months", "150,000 Ks"], ["12 Months", "210,000 Ks"]] },
-          { label: "Tinder Platinum", items: [["1 Month", "50,000 Ks"], ["3 Months", "95,000 Ks"], ["6 Months", "180,000 Ks"], ["12 Months", "260,000 Ks"]] }
+        category: "Graphic Design & Creative",
+        name: "Canva",
+        note: "Own Account မှာ member 500 invite လို့ရပါတယ်",
+        prices: [
+          { plan: "Canva Pro (Team Invite)", price: "20,000 Ks" },
+          { plan: "Canva Pro (Own Account)", price: "50,000 Ks" },
+          { plan: "Business Individual (1 Year)", price: "75,000 Ks" }
         ]
       }
     ];
 
-    const categories = ["All", ...new Set(catalog.map(p => p.cat))];
-    let activeCat = "All";
+    // Payment ပြသခြင်း
+    const paymentContainer = document.getElementById("paymentContainer");
+    paymentContainer.innerHTML = PAYMENTS.map(p => `
+      <div class="payment-card">
+        <div class="payment-info">
+          <span class="payment-label">${p.label}</span>
+          <span class="payment-number">${p.number}</span>
+          <span class="payment-name">${p.name}</span>
+        </div>
+        <button class="copy-btn" onclick="copyPayment(this, '${p.number}')">Copy</button>
+      </div>
+    `).join("");
 
-    const tabsEl = document.getElementById("tabs");
-    const gridEl = document.getElementById("grid");
-    const searchEl = document.getElementById("search");
-
-    function renderTabs() {
-      tabsEl.innerHTML = categories.map(cat =>
-        `<button class="tab ${cat === activeCat ? "active" : ""}" onclick="setCat('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
-      ).join("");
+    function copyPayment(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = old), 1500);
+      });
     }
 
-    function setCat(cat) {
-      activeCat = cat;
-      renderTabs();
-      renderCards();
+    // Category & Search Logic
+    let activeCategory = "All";
+    const categoryBar = document.getElementById("categoryBar");
+    const productGrid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderCategories() {
+      categoryBar.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+      `).join("");
     }
 
-    function renderCards() {
-      const q = searchEl.value.trim().toLowerCase();
-      const filtered = catalog.filter(p => {
-        const matchCat = activeCat === "All" || p.cat === activeCat;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || (p.note || "").toLowerCase().includes(q);
-        return matchCat && matchQ;
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = searchInput.value.toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchText =
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          (p.note && p.note.toLowerCase().includes(q));
+        return matchCat && matchText;
       });
 
-      gridEl.innerHTML = filtered.map(p => {
-        const groupsHtml = p.groups.map(g => {
-          const label = g.label ? `<div class="sub-group">${g.label}</div>` : "";
-          const items = g.items.map(([k, v]) => `<li><span>${k}</span><span class="price-val">${v}</span></li>`).join("");
-          return `${label}<ul class="prices">${items}</ul>`;
-        }).join("");
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `<div class="empty-msg">ရှာဖွေထားသော Product မရှိသေးပါ။</div>`;
+        return;
+      }
 
-        return `
-          <div class="card">
-            <div class="card-cat">${p.cat}</div>
-            <div class="card-title">${p.name}</div>
-            ${p.note ? `<div class="card-note">${p.note}</div>` : ""}
-            ${groupsHtml}
+      productGrid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-cat">${p.category}</div>
+          <div class="card-title">${p.name}</div>
+          ${p.note ? `<div class="card-note">${p.note}</div>` : ""}
+          <div class="price-list">
+            ${p.prices.map(item => `
+              <div class="price-row">
+                <span>${item.plan}</span>
+                <span class="price-val">${item.price}</span>
+              </div>
+            `).join("")}
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
     }
 
-    searchEl.addEventListener("input", renderCards);
-    renderTabs();
-    renderCards();
+    searchInput.addEventListener("input", renderProducts);
+    renderCategories();
+    renderProducts();
   </script>
 </body>
 </html>
